@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>บ้านร้าวแบบไหนอันตราย? · สื่อการเรียนรู้แบบ Interactive</title>
+<meta name="description" content="คลิกสำรวจรอยร้าว 4 จุดในบ้าน แล้วลองทำแบบทดสอบ 3 ข้อ ตัวอย่างสื่อการเรียนรู้แบบ Interactive โดย Nattawoot K.">
+<meta property="og:title" content="บ้านร้าวแบบไหนอันตราย? · คลิกสำรวจ 4 จุด">
+<meta property="og:image" content="img/day.jpg">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@500;600&family=Pixelify+Sans:wght@600&display=swap");
+:root{--ink:#1b2140;--soft:#565d7a;--paper:#fbfaf6;--coral:#f0563c;--sun:#ffd23f;--mint:#22bfbb;--pink:#ff9fb8;--y:#E9B949;--r:#D9553B;--g:#2F9E7A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:#0f1430 radial-gradient(circle at 50% 0,#2a3263,#0f1430 70%);font:400 15px/1.6 "IBM Plex Sans Thai",sans-serif;color:var(--ink);display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.app{position:relative;width:100%;max-width:440px;height:100%;max-height:900px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+@media(min-width:600px){.app{margin:auto 0;height:calc(100% - 32px);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}body{align-items:center}}
+.stripe{height:5px;flex:none;background:linear-gradient(90deg,var(--sun) 0 25%,var(--pink) 0 50%,var(--mint) 0 75%,var(--coral) 0)}
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--ink);color:#fff}
+.top .k{font:600 12px/1 "Pixelify Sans",Kanit;color:var(--sun);letter-spacing:.06em}
+.top .p{font:500 13px/1 Kanit;display:flex;gap:5px;align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;background:#3a4373;transition:.3s}.dot.on{background:var(--mint)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.screen.on{opacity:1;pointer-events:auto}
+.wrap{position:relative;flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+
+/* intro */
+.hero{position:relative;flex:1;min-height:0;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,48,0) 35%,rgba(15,20,48,.92) 88%)}
+.intro-txt{position:absolute;left:0;right:0;bottom:0;padding:22px 22px 24px;color:#fff;z-index:1}
+.intro-txt .tag{display:inline-block;background:#fff;color:var(--ink);font:600 13px/1 Kanit;padding:6px 10px;border-radius:6px}
+h1{font:600 38px/1.12 Kanit;margin-top:12px}h1 em{font-style:normal;color:#F0A25E}
+.intro-txt p{color:#d9dce8;margin-top:8px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;padding:14px;border-radius:12px;background:var(--coral);color:#fff;font:600 17px/1 Kanit;box-shadow:0 4px 0 #b23a25;transition:transform .1s}
+.cta:active{transform:translateY(3px);box-shadow:0 1px 0 #b23a25}
+.cta.ghost{background:transparent;border:2px solid rgba(255,255,255,.5);box-shadow:none;margin-top:10px;font-size:15px}
+.cta.dark{background:var(--ink);box-shadow:0 4px 0 #000}
+
+/* explore */
+.scene{position:relative;flex:1;min-height:0;overflow:hidden}
+.scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:filter .4s}
+.hint{position:absolute;left:12px;right:12px;top:12px;background:rgba(27,33,64,.88);color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;z-index:2;display:flex;gap:10px;align-items:center}
+.hint b{font:600 15px/1.2 Kanit;color:var(--sun)}
+.hs{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;z-index:2;display:grid;place-items:center}
+.hs::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(240,86,60,.35);animation:pulse 1.8s infinite}
+.hs span{position:relative;width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;font:600 15px/30px Kanit;text-align:center;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.hs.done::before{animation:none;background:rgba(34,191,187,.35)}
+.hs.done span{background:var(--mint)}
+.hs i{position:absolute;top:44px;white-space:nowrap;font:500 12px/1 Kanit;font-style:normal;color:#fff;background:rgba(27,33,64,.85);padding:4px 7px;border-radius:5px}
+@keyframes pulse{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.bar{flex:none;padding:12px 16px 16px;background:var(--paper)}
+.bar .cta{margin-top:0}
+.cta[disabled]{background:#c9ccd8;box-shadow:none;cursor:default}
+
+/* sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:var(--paper);border-radius:18px 18px 0 0;z-index:5;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.sheet.on{transform:none}
+.veil{position:absolute;inset:0;background:rgba(15,20,48,.45);z-index:4;opacity:0;pointer-events:none;transition:opacity .3s}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:#cfd2de;margin:9px auto 0;flex:none}
+.sheet .body{overflow:auto;padding:10px 18px 18px}
+.sheet .pic{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#ddd}
+.sheet .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.sheet .no{position:absolute;left:10px;top:10px;background:var(--ink);color:#fff;font:600 13px/1 Kanit;padding:6px 9px;border-radius:6px}
+.sheet h2{font:600 24px/1.2 Kanit;margin-top:14px}.sheet h2 em{font-style:normal;color:#E8833A}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font:600 14px/1 Kanit;padding:8px 14px;border-radius:20px;color:#fff}
+.badge.y{background:var(--y);color:var(--ink)}.badge.r{background:var(--r)}.badge.g{background:var(--g)}
+.sheet p{margin-top:10px;font-size:15px}
+.sheet ul{margin-top:8px;padding-left:0;list-style:none}
+.sheet li{position:relative;padding-left:16px;margin-top:4px;font-size:14.5px}
+.sheet li::before{content:"";position:absolute;left:2px;top:.65em;width:6px;height:6px;background:var(--mint)}
+.src{margin-top:12px;font-size:12px;color:var(--soft);border-top:1px solid #e3e4ec;padding-top:8px}
+.sheet .cta{margin-top:14px}
+
+/* quiz */
+.quiz{flex:1;overflow:auto;padding:22px 18px}
+.qn{font:600 12px/1 "Pixelify Sans",Kanit;color:var(--coral);letter-spacing:.06em}
+.quiz h2{font:600 22px/1.3 Kanit;margin-top:8px}
+.qimg{margin-top:12px;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+.qimg img{width:100%;height:100%;object-fit:cover;display:block}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.opt{text-align:left;background:#fff;border:2px solid #dfe1ea;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{border-color:var(--g);background:#e5f5ef}
+.opt.bad{border-color:var(--r);background:#fbe9e5}
+.opt[disabled]{cursor:default}
+.why{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff;border-left:5px solid var(--sun);font-size:14.5px;display:none}
+.why.on{display:block}
+
+/* result */
+.result{flex:1;overflow:auto;padding:26px 20px;text-align:center}
+.score{font:600 64px/1 Kanit;color:var(--coral);margin-top:6px}
+.score small{font-size:24px;color:var(--soft)}
+.result h2{font:600 24px/1.3 Kanit;margin-top:6px}
+.result p{margin-top:8px;color:var(--soft)}
+.video{margin:16px auto 0;width:62%;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:9/16}
+.video video{width:100%;height:100%;display:block;object-fit:cover}
+.maker{margin-top:18px;text-align:left;background:var(--ink);color:#fff;border-radius:14px;padding:16px 16px 14px}
+.maker .k{font:600 11px/1 "Pixelify Sans",Kanit;color:var(--sun);letter-spacing:.06em}
+.maker b{display:block;font:600 17px/1.35 Kanit;margin-top:6px}
+.maker p{color:#cfd3e6;font-size:13.5px;margin-top:6px}
+.maker a{color:var(--sun);text-decoration:none;font-weight:600}
+.legal{font-size:11.5px;color:var(--soft);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="stripe"></div>
+ <div class="top"><span class="k">HOUSE CHECK · INTERACTIVE</span><span class="p" id="prog"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+ <div class="wrap">
+
+  <!-- intro -->
+  <section class="screen on" id="s-intro">
+   <div class="hero"><img src="img/day.jpg" alt="บ้านชั้นเดียวริมสระ">
+    <div class="intro-txt">
+     <span class="tag">บ้านและโครงสร้าง</span>
+     <h1>บ้านร้าว<br><em>แบบไหนอันตราย?</em></h1>
+     <p>แตะจุดสีส้ม 4 จุดในบ้าน ดูว่ารอยร้าวแต่ละแบบต้องทำอะไร แล้วลองทำแบบทดสอบ 3 ข้อ</p>
+     <button class="cta" onclick="go('s-explore')">เริ่มสำรวจ ▸</button>
+    </div>
+   </div>
+  </section>
+
+  <!-- explore -->
+  <section class="screen" id="s-explore">
+   <div class="scene" id="scene"><img src="img/day.jpg" alt="">
+    <div class="hint"><b id="cnt">0/4</b><span id="hintTxt">แตะจุดสีส้มเพื่อดูรอยร้าวแต่ละแบบ</span></div>
+   </div>
+   <div class="bar"><button class="cta" id="toQuiz" disabled onclick="startQuiz()">ทำแบบทดสอบ 3 ข้อ ▸</button></div>
+  </section>
+
+  <!-- quiz -->
+  <section class="screen" id="s-quiz"><div class="quiz" id="quiz"></div></section>
+
+  <!-- result -->
+  <section class="screen" id="s-result"><div class="result" id="result"></div></section>
+
+  <div class="veil" id="veil" onclick="closeSheet()"></div>
+  <div class="sheet" id="sheet"><div class="grab"></div><div class="body" id="sheetBody"></div></div>
+ </div>
+</div>
+
+<script>
+const S1 = 'ที่มา: BRE Digest 251 (Building Research Establishment, สหราชอาณาจักร) · SCG Home';
+const S2 = 'ที่มา: กรุงเทพมหานคร (มี.ค. 2568)';
+const SPOTS = [
+ {x:9,y:38,lab:'ผนัง',img:'wall.jpg',pos:'50% 40%',h:'ร้าวลายงา <em>เส้นเล็ก</em>',badge:['y','เฝ้าดูว่าโตขึ้นไหม'],
+  p:'รอยเส้นเล็กแตกเป็นร่างแหบนผนัง ส่วนมากแค่ร้าวที่ผิวปูนฉาบ ไม่ใช่โครงสร้าง',
+  li:['BRE Digest 251 จัดรอยกว้างไม่ถึงราว 1 มม. เป็นระดับเล็กน้อยมาก ซ่อมตอนทาสีใหม่ได้','ที่ต้องดูคือรอยยาวหรือกว้างขึ้นไหม ไม่ใช่ความลึก'],src:S1},
+ {x:50,y:33.5,lab:'คาน',img:'beam.jpg',pos:'50% 26%',h:'คานร้าวเฉียง <em>ใกล้หัวเสา</em>',badge:['r','แจ้งวิศวกรทันที'],
+  p:'รอยแนวเฉียงที่ท้องคาน ใกล้จุดที่คานต่อกับเสา เป็นสัญญาณเตือนของโครงสร้าง',
+  li:['คานรับน้ำหนักพื้นและหลังคาส่งลงเสา รอยตรงนี้จึงไม่ควรฉาบปิดเอง','ถ่ายรูปเก็บไว้ แล้วให้วิศวกรโยธาเข้าตรวจ'],src:S2},
+ {x:64,y:46,lab:'เสา',img:'column.jpg',pos:'50% 45%',h:'เสากะเทาะ <em>จนเห็นเหล็ก</em>',badge:['r','แจ้งวิศวกรทันที'],
+  p:'คอนกรีตหุ้มเสาหลุดออก เห็นเหล็กเสริมด้านในเริ่มเป็นสนิม',
+  li:['เหล็กเป็นสนิมจะบวม ดันคอนกรีตให้หลุดเพิ่ม','เสารับน้ำหนักทั้งบ้าน ต้องให้วิศวกรประเมินวิธีซ่อม'],src:S2},
+ {x:30,y:44.5,lab:'วิธีเช็ก',img:'mark.jpg',pos:'72% 45%',h:'ขีดปลายรอย <em>แล้วจดวันที่</em>',badge:['g','เช็กเองได้'],
+  p:'ใช้ดินสอขีดเส้นสั้นตั้งฉากที่ปลายรอยร้าว จดวันที่ไว้ข้าง ๆ แล้วกลับมาดูอีกครั้ง',
+  li:['ถ้ารอยยาวเลยเส้นที่ขีด แปลว่ารอยยังโตอยู่','รอยร้าวที่โตขึ้น ต้องให้วิศวกรดู'],src:''}
+];
+const QUIZ = [
+ {q:'เห็นรอยเส้นเล็กลายงาบนผนังปูนฉาบ ควรทำอะไรก่อน?',img:'wall.jpg',pos:'50% 40%',
+  o:['ทุบผนังส่วนนั้นออกแล้วก่อใหม่ทันที','ขีดปลายรอย จดวันที่ แล้วเฝ้าดูว่าโตขึ้นไหม','ไม่ต้องสนใจ รอยแบบนี้ไม่มีวันโต'],a:1,
+  w:'รอยลายงาส่วนมากอยู่แค่ผิวปูนฉาบ แต่ต้องเฝ้าดู ถ้ารอยยาวหรือกว้างขึ้น ให้วิศวกรตรวจ'},
+ {q:'รอยร้าวแนวเฉียงที่ท้องคาน ใกล้หัวเสา หมายถึงอะไร?',img:'beam.jpg',pos:'50% 24%',
+  o:['แค่สีลอก ทาสีทับได้เลย','สัญญาณเตือนโครงสร้าง ต้องแจ้งวิศวกร','รอยปกติของบ้านใหม่ทุกหลัง'],a:1,
+  w:'คานส่งน้ำหนักลงเสา รอยเฉียงใกล้หัวเสาเป็นสัญญาณเตือนที่ กทม. แนะนำให้แจ้งวิศวกรทันที'},
+ {q:'เสามีคราบสนิม คอนกรีตหลุดจนเห็นเหล็ก ควรทำอย่างไร?',img:'column.jpg',pos:'50% 45%',
+  o:['ฉาบปูนปิดเอง แล้วทาสีทับ','รอให้หลุดมากกว่านี้ค่อยซ่อม','ให้วิศวกรตรวจและประเมินวิธีซ่อม'],a:2,
+  w:'เหล็กที่เป็นสนิมจะบวมและดันคอนกรีตให้หลุดต่อ การฉาบปิดเองอาจซ่อนปัญหาไว้ข้างใน'}
+];
+const seen = new Set(); let qi = 0, score = 0;
+const $ = id => document.getElementById(id);
+
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+
+const scene = $('scene');
+SPOTS.forEach((s,i)=>{
+ const b = document.createElement('button');
+ b.className='hs'; b.style.left=s.x+'%'; b.style.top=s.y+'%';
+ b.innerHTML='<span>'+(i+1)+'</span><i>'+s.lab+'</i>';
+ b.setAttribute('aria-label','จุดที่ '+(i+1)+' '+s.lab);
+ b.onclick=()=>openSpot(i,b);
+ scene.appendChild(b);
+});
+
+function openSpot(i,btn){
+ const s = SPOTS[i];
+ $('sheetBody').innerHTML =
+  '<div class="pic"><img src="img/'+s.img+'" style="object-position:'+s.pos+'" alt=""><span class="no">จุดที่ '+(i+1)+' / 4</span></div>'+
+  '<h2>'+s.h+'</h2><span class="badge '+s.badge[0]+'">'+s.badge[1]+'</span><p>'+s.p+'</p>'+
+  '<ul>'+s.li.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(s.src?'<div class="src">'+s.src+'</div>':'')+
+  '<button class="cta dark" onclick="closeSheet()">เข้าใจแล้ว</button>';
+ $('sheetBody').scrollTop=0;
+ $('sheet').classList.add('on'); $('veil').classList.add('on');
+ seen.add(i); btn.classList.add('done');
+ document.querySelectorAll('#prog .dot').forEach((d,k)=>d.classList.toggle('on',k<seen.size));
+ $('cnt').textContent=seen.size+'/4';
+ if(seen.size===4){$('toQuiz').disabled=false;$('hintTxt').textContent='ครบ 4 จุดแล้ว ลองทำแบบทดสอบได้เลย';}
+}
+function closeSheet(){$('sheet').classList.remove('on');$('veil').classList.remove('on')}
+
+function startQuiz(){qi=0;score=0;showQ();go('s-quiz')}
+function showQ(){
+ const q = QUIZ[qi];
+ $('quiz').innerHTML='<div class="qn">ข้อ '+(qi+1)+' / '+QUIZ.length+'</div><h2>'+q.q+'</h2>'+
+  '<div class="qimg"><img src="img/'+q.img+'" style="object-position:'+q.pos+'" alt=""></div>'+
+  '<div class="opts">'+q.o.map((o,k)=>'<button class="opt" onclick="pick('+k+',this)">'+o+'</button>').join('')+'</div>'+
+  '<div class="why" id="why"></div>';
+ $('quiz').scrollTop=0;
+}
+function pick(k,el){
+ const q = QUIZ[qi], ok = k===q.a;
+ if(ok) score++;
+ document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('ok')});
+ if(!ok) el.classList.add('bad');
+ const w=$('why'); w.innerHTML='<b>'+(ok?'ถูกต้อง ':'ยังไม่ใช่ ')+'</b>'+q.w+
+  '<button class="cta" style="margin-top:12px" onclick="nextQ()">'+(qi<QUIZ.length-1?'ข้อต่อไป ▸':'ดูผลลัพธ์ ▸')+'</button>';
+ w.classList.add('on'); setTimeout(()=>w.scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+}
+function nextQ(){qi++; if(qi<QUIZ.length) showQ(); else showResult();}
+function showResult(){
+ const msg = score===3?['เช็กบ้านเป็นแล้ว','รู้ว่ารอยแบบไหนเฝ้าดูเองได้ และแบบไหนต้องเรียกวิศวกร']:
+  score===2?['เกือบครบแล้ว','ทบทวนอีกนิด แล้วลองเช็กบ้านตัวเองได้เลย']:['ลองสำรวจอีกรอบ','แตะทั้ง 4 จุดอีกครั้ง แล้วกลับมาทำใหม่'];
+ $('result').innerHTML='<div class="qn">ผลลัพธ์</div><div class="score">'+score+'<small> / 3</small></div><h2>'+msg[0]+'</h2><p>'+msg[1]+'</p>'+
+  '<div class="video"><video src="img/house_crack_18s.mp4" poster="img/night.jpg" controls playsinline preload="none"></video></div>'+
+  '<p style="font-size:13px">ดูสรุปเป็นคลิป 18 วินาที</p>'+
+  '<button class="cta" onclick="restart()">เล่นอีกครั้ง</button>'+
+  '<div class="maker"><div class="k">MADE BY NATTAWOOT K.</div><b>อยากได้สื่อการเรียนรู้แบบนี้ ให้องค์กรหรือแบรนด์ของคุณ?</b>'+
+  '<p>ผมทำภาพ 3D คลิป AI และหน้า Interactive แบบนี้ครบในคนเดียว ใช้ได้ทั้งสื่อสอน อบรมพนักงาน และแคมเปญแบรนด์</p>'+
+  '<p>ณัฐวุฒิ กวางขุนทศ (ณัฐ) · โทร 093 575 4080 · LINE 5340350254<br><a href="https://nattawoot-kw.github.io">ดูผลงานทั้งหมด ▸</a></p></div>'+
+  '<div class="legal">ข้อมูลเพื่อการเรียนรู้เบื้องต้น ไม่แทนการตรวจโดยวิศวกร · ภาพบ้านสร้างด้วย Blender 3D และ AI</div>';
+ go('s-result');
+}
+function restart(){
+ seen.clear(); document.querySelectorAll('.hs').forEach(b=>b.classList.remove('done'));
+ document.querySelectorAll('#prog .dot').forEach(d=>d.classList.remove('on'));
+ $('cnt').textContent='0/4'; $('hintTxt').textContent='แตะจุดสีส้มเพื่อดูรอยร้าวแต่ละแบบ'; $('toQuiz').disabled=true;
+ go('s-explore');
+}
+</script>
+</body>
+</html>
